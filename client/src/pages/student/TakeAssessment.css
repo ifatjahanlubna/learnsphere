@@ -1,0 +1,253 @@
+.take-assessment-page {
+  min-height: 100vh;
+  background-color: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.assessment-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--surface);
+  border-bottom: var(--border-hairline);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-text-nav {
+  background: transparent;
+  color: var(--forest-700);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-text-nav:hover {
+  color: var(--mint-500);
+}
+
+.progress-indicator-text {
+  font-size: 15px;
+  color: var(--ink-900);
+}
+
+.timer-pill {
+  background-color: var(--sage-100);
+  border: var(--border-hairline);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-label {
+  font-size: 13px;
+  color: var(--forest-700);
+  font-weight: 500;
+}
+
+.timer-countdown {
+  font-size: 15px;
+  color: var(--forest-700);
+  font-weight: 700;
+}
+
+/* Progress track bar */
+.progress-track-bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--sage-300);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--mint-500);
+  transition: width 0.3s ease-out;
+}
+
+.assessment-content {
+  flex: 1;
+  padding-top: 48px;
+  padding-bottom: 120px;
+}
+
+.question-panel {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.question-text {
+  font-size: 22px;
+  color: var(--forest-700);
+  margin-bottom: 32px;
+  line-height: 1.4;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mcq-option-card {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border: 1px solid var(--sage-300);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mcq-option-card:hover {
+  border-color: var(--mint-500);
+  background-color: rgba(95, 201, 147, 0.03);
+}
+
+.mcq-option-card.selected {
+  border-color: var(--mint-500);
+  background-color: var(--sage-100);
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--forest-700);
+  color: var(--forest-700);
+  font-weight: bold;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.mcq-option-card.selected .option-letter {
+  background-color: var(--mint-500);
+  border-color: var(--mint-500);
+  color: var(--forest-700);
+}
+
+.option-text {
+  font-size: 16px;
+  color: var(--ink-900);
+  font-weight: 500;
+}
+
+/* Assessment Footer */
+.assessment-footer {
+  max-width: 800px;
+  margin: 24px auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.save-status {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+
+.save-status.saving {
+  color: var(--forest-700);
+  opacity: 0.7;
+}
+
+.save-status.saved {
+  color: var(--mint-500);
+}
+
+.save-status.error {
+  color: var(--clay-500);
+}
+
+/* Dot pulse loader */
+.dot-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--forest-700);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Time Expired Page */
+.time-expired-interstitial {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--canvas);
+  padding: 24px;
+}
+
+.interstitial-card {
+  max-width: 480px;
+  text-align: center;
+  padding: 48px;
+}
+
+.timer-icon {
+  font-size: 56px;
+  margin-bottom: 24px;
+}
+
+.interstitial-text {
+  color: var(--ink-900);
+  opacity: 0.8;
+  margin-bottom: 32px;
+}
+
+.assessment-loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--canvas);
+}
+
+.assessment-error-screen {
+  padding-top: 100px;
+}
+
+.error-card {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.error-card h2 {
+  color: var(--clay-500);
+  margin-bottom: 16px;
+}
+
+.error-card p {
+  margin-bottom: 24px;
+}

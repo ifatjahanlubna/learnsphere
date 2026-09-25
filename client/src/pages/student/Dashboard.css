@@ -1,0 +1,831 @@
+
+/* =========================================================
+   DASHBOARD
+   Clean Professional LearnSphere Layout
+========================================================= */
+
+.dashboard-view {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 20px;
+  padding-bottom: 48px;
+
+  font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+========================================================= */
+
+.dashboard-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.welcome-title {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--forest-700);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.welcome-desc {
+  margin: 0;
+  max-width: 680px;
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 120px;
+  padding: 20px 22px;
+
+  background: var(--surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+
+  font-family: var(--font-body);
+
+  transition: var(--transition-fast);
+}
+
+.stat-card:hover {
+  border-color: var(--sage-300);
+  box-shadow: 0 8px 20px rgba(22, 32, 27, 0.08);
+  transform: translateY(-2px);
+}
+
+
+/* Statistics label */
+.stat-label {
+  display: flex;
+  align-items: center;
+
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+
+
+/* Statistics value */
+
+.stat-value-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  margin-top: 16px;
+}
+
+.stat-value {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+
+  color: var(--forest-700);
+  letter-spacing: -0.035em;
+}
+
+.stat-unit {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
+   MAIN WIDGET GRID
+========================================================= */
+
+.dashboard-widgets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-widgets-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+    align-items: start;
+  }
+}
+
+
+/* =========================================================
+   WIDGET CARDS
+========================================================= */
+
+.dashboard-widgets-grid > .card {
+  height: 100%;
+  padding: 22px;
+
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+
+  font-family: var(--font-body);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+  padding-bottom: 13px;
+
+  border-bottom: 1px solid var(--sage-100);
+}
+
+.widget-header h3 {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--forest-700);
+  letter-spacing: -0.01em;
+}
+
+.widget-header .btn {
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   ROADMAP PREVIEW
+========================================================= */
+
+.roadmap-preview-list {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Individual roadmap item */
+
+.roadmap-preview-node {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   ROADMAP MARKER
+========================================================= */
+
+.node-marker-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex-shrink: 0;
+  width: 28px;
+}
+
+.node-marker {
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--sage-300);
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--text-muted);
+
+  transition: var(--transition-fast);
+}
+
+.node-marker svg {
+  width: 13px;
+  height: 13px;
+
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6px;
+}
+
+.node-marker.active {
+  border-color: var(--mint-500);
+  background: var(--sage-100);
+  color: var(--forest-700);
+}
+
+
+/* =========================================================
+   CONNECTING LINE
+========================================================= */
+
+.node-connector {
+  width: 1px;
+
+  flex: 1;
+
+  margin: 5px 0;
+
+  min-height: 24px;
+
+  background: var(--sage-300);
+}
+
+
+/* =========================================================
+   ROADMAP DETAILS
+========================================================= */
+
+.node-details {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 4px;
+
+  padding-bottom: 22px;
+}
+
+.node-subtopic {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+
+  color: var(--mint-500);
+
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+
+.node-title {
+  margin: 0;
+
+  overflow: hidden;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--ink-900);
+
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.node-day {
+  margin-top: 1px;
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
+   ROADMAP ACTION
+========================================================= */
+
+.node-action-btn {
+  flex-shrink: 0;
+
+  align-self: flex-start;
+
+  margin-top: 1px;
+
+  padding: 6px 11px;
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+/* Roadmap progress indicator */
+.roadmap-progress {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+/* Course tag in roadmap */
+.roadmap-course-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mint-500);
+  font-weight: 600;
+  background: var(--sage-100);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+/* Completed badge */
+.roadmap-completed-badge {
+  color: var(--mint-500);
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .roadmap-progress {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+}
+
+/* =========================================================
+   ROADMAP HOVER
+========================================================= */
+
+.roadmap-preview-node:hover .node-marker {
+  border-color: var(--mint-500);
+  color: var(--forest-700);
+}
+
+.roadmap-preview-node:hover .node-title {
+  color: var(--forest-700);
+}
+
+
+/* =========================================================
+   MOBILE ROADMAP
+========================================================= */
+
+@media (max-width: 767px) {
+
+  .roadmap-preview-node {
+    gap: 11px;
+  }
+
+  .node-marker-wrapper {
+    width: 26px;
+  }
+
+  .node-marker {
+    width: 26px;
+    height: 26px;
+  }
+
+  .node-marker svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .node-title {
+    font-size: 13px;
+  }
+
+  .node-action-btn {
+    padding: 6px 10px;
+  }
+}
+
+
+/* =========================================================
+   NO ROADMAP
+========================================================= */
+
+.no-roadmap-msg {
+  margin: 0;
+  padding: 20px;
+
+  border: 1px dashed var(--sage-300);
+  border-radius: var(--radius-btn);
+
+  background: var(--sage-100);
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: center;
+}
+
+
+/* =========================================================
+   WEAKNESS SNAPSHOT
+========================================================= */
+
+.weakness-snapshot-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.weakness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.weakness-desc-text {
+  margin-bottom: 14px;
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Individual weakness */
+
+.weakness-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 13px 0;
+
+  border-bottom: 1px solid var(--sage-100);
+}
+
+.weakness-item:first-child {
+  padding-top: 4px;
+}
+
+.weakness-item:last-child {
+  border-bottom: none;
+}
+
+.weakness-score {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  padding: 5px 10px;
+
+  border-radius: var(--radius-pill);
+
+  background-color: rgba(201, 97, 79, 0.06);
+  border: 1px solid rgba(201, 97, 79, 0.25);
+
+  color: var(--clay-500);
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+/* Weakness alert */
+
+.weakness-alert-box {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+
+  background-color: rgba(201, 97, 79, 0.08);
+  border: 1px solid rgba(201, 97, 79, 0.32);
+  border-radius: var(--radius-btn);
+}
+
+.weakness-alert-text {
+  margin: 0;
+
+  color: var(--clay-500);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+
+/* Strengthen action */
+
+.strengthen-action-box {
+  margin-top: 14px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--sage-100);
+}
+
+.strengthen-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--forest-700);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: var(--transition-fast);
+}
+
+.strengthen-link:hover {
+  color: var(--mint-500);
+}
+
+
+/* =========================================================
+   NO WEAKNESS STATE
+========================================================= */
+
+.no-weakness-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+  padding: 28px 16px;
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+.celebrate-leaf {
+  width: 44px;
+  height: 44px;
+  opacity: 0.85;
+}
+
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  padding: 64px 32px;
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+
+  border: 3px solid var(--sage-300);
+  border-top-color: var(--mint-500);
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   DASHBOARD EMPTY STATE
+========================================================= */
+
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 600px;
+
+  margin: 40px auto;
+  padding: 56px 32px;
+
+  gap: 12px;
+
+  text-align: center;
+
+  background: var(--surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-title {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 600;
+
+  color: var(--forest-700);
+  letter-spacing: -0.02em;
+}
+
+.empty-desc {
+  margin: 0;
+
+  max-width: 480px;
+
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   SMALL BUTTON
+========================================================= */
+
+.btn-sm {
+  padding: 6px 12px;
+
+  border-radius: var(--radius-btn);
+
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .dashboard-view {
+    gap: 24px;
+  }
+
+  .welcome-title {
+    font-size: 30px;
+  }
+
+  .dashboard-widgets-grid {
+    gap: 18px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+  .dashboard-view {
+    gap: 20px;
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+
+  .dashboard-header-block {
+    padding: 4px 0;
+  }
+
+  .welcome-title {
+    font-size: 27px;
+  }
+
+  .welcome-desc {
+    font-size: 14px;
+  }
+
+  .stat-card {
+    min-height: 110px;
+  }
+
+  .stat-value {
+    font-size: 30px;
+  }
+
+  .dashboard-widgets-grid > .card {
+    padding: 18px;
+  }
+
+  .widget-header h3 {
+    font-size: 18px;
+  }
+
+  .roadmap-preview-node {
+    gap: 11px;
+  }
+
+  .node-marker {
+    width: 30px;
+    height: 30px;
+  }
+
+  .node-marker svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .node-title {
+    font-size: 13px;
+  }
+
+  .node-action-btn {
+    width: 100%;
+  }
+
+  .log-time {
+    margin-left: auto;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .welcome-title {
+    font-size: 24px;
+  }
+
+  .stats-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 17px 18px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .dashboard-widgets-grid > .card {
+    padding: 16px;
+  }
+
+  .widget-header {
+    margin-bottom: 15px;
+  }
+
+  .weakness-item {
+    gap: 10px;
+  }
+
+  .dashboard-footer-logs {
+    margin-top: 14px;
+  }
+}

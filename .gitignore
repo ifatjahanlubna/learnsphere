@@ -1,0 +1,10 @@
+node_modules/
+.env
+local_db/
+scratch/
+pwfile.txt
+.DS_Store
+dist/
+build/
+coverage/
+server/migrations/*.js

@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Design Tokens */
+  --canvas: #FBFDFB;
+  --surface: #FFFFFF;
+  --sage-100: #E6F2EA;
+  --sage-300: #BFE3CE;
+  --mint-500: #5FC993;
+  --forest-700: #1F5C42;
+  --ink-900: #16201B;
+  --amber-500: #E2A33B;
+  --clay-500: #C9614F;
+  --text-muted: rgba(22, 32, 27, 0.6);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shape, elevation, motion */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 4px 16px rgba(22, 32, 27, 0.06);
+  --border-hairline: 1px solid var(--sage-300);
+  --transition-fast: all 0.15s ease-out;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--forest-700);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--ink-900);
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--forest-700);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--mint-500);
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: 16px;
+  border: var(--border-hairline);
+  border-radius: var(--radius-btn);
+  padding: 0.75rem 1rem;
+  background-color: var(--surface);
+  color: var(--ink-900);
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--mint-500);
+  box-shadow: 0 0 0 3px rgba(95, 201, 147, 0.15);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage-300);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mint-500);
+}
+
+/* Utility classes */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 64px;
+  }
+}
+
+/* Button variants */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-btn);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--mint-500);
+  color: var(--forest-700);
+}
+
+.btn-primary:hover {
+  background-color: #4eb983;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--forest-700);
+  border: var(--border-hairline);
+}
+
+.btn-secondary:hover {
+  background-color: var(--sage-100);
+  border-color: var(--forest-700);
+}
+
+.btn-destructive {
+  background-color: transparent;
+  color: var(--clay-500);
+  border: 1px solid var(--clay-500);
+}
+
+.btn-destructive:hover {
+  background-color: rgba(201, 97, 79, 0.05);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Card classes */
+.card {
+  background-color: var(--surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Tag/Badge variants */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tag-strong {
+  background-color: var(--sage-100);
+  color: var(--forest-700);
+  border: 1px solid var(--mint-500);
+}
+
+.tag-moderate {
+  background-color: rgba(226, 163, 59, 0.1);
+  color: var(--amber-500);
+  border: 1px solid rgba(226, 163, 59, 0.3);
+}
+
+.tag-weak {
+  background-color: rgba(201, 97, 79, 0.1);
+  color: var(--clay-500);
+  border: 1px solid rgba(201, 97, 79, 0.3);
+}
+
+/* Monospace stats */
+.stat-number {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* Leaf SVG icon style helper */
+.leaf-icon {
+  fill: none;
+  stroke-width: 1.5px;
+}
