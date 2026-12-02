@@ -1,107 +1,158 @@
-# LearnSphere 🎓
+# LearnSphere
 
-**LearnSphere** is an AI-powered personalized learning and collaborative study platform. It features adaptive learning path generation, automated knowledge gap diagnosis, live peer-to-peer study rooms (with WebRTC video calling & group chat), and real-time gaze attention tracking using MediaPipe.
+LearnSphere is a personalized learning and collaborative study platform where students can assess their knowledge, identify weak areas, follow structured learning paths, and study with other students.
 
----
+The platform includes personalized roadmaps, topic-based video playlists, progress analysis, and peer-to-peer study rooms with real-time communication features.
 
-## ✨ Features
+## Features
 
-- **🎯 Personalized Roadmap Generation:** Dynamic sorting and scoping of course playlists based on diagnostic subtopic assessments and difficulty levels.
-- **📊 Knowledge Gap Diagnosis:** Identifies weak subtopics and creates targeted practice playlists to address learning deficits.
-- **🎥 Adaptive Video Playlists:** Auto-orders instructional content from beginner to advanced based on assessment results.
-- **👥 Study Buddies & Peer Rooms:** Real-time collaborative study rooms with video, audio, screen share, and instant chat via WebRTC and Socket.IO.
-- **👀 Real-Time Gaze Attention Tracking:** Tracks student engagement during video lessons using computer vision (MediaPipe).
-- **🛡️ Admin & Curriculum Management:** Comprehensive dashboard for admins to manage subjects, subtopics, assessment questions, and video contents.
+- **Personalized Learning Roadmap:** Generates learning paths based on assessment results, subtopic performance, and difficulty levels.
+- **Knowledge Gap Analysis:** Identifies weak subtopics based on assessment performance and helps students focus on areas that need improvement.
+- **Adaptive Video Playlists:** Organizes instructional videos from beginner to advanced levels according to students' assessment results.
+- **Study Buddies and Peer Rooms:** Allows students to study together through video calls, audio, screen sharing, and group chat.
+- **Gaze Attention Tracking:** Uses MediaPipe Face Mesh to track visual attention during video lessons.
+- **Admin Dashboard:** Provides options to manage subjects, subtopics, assessment questions, and video content.
 
----
+## Technology Stack
 
-## 🛠️ Tech Stack
+**Frontend**
+- React 19
+- Vite
+- React Router v7
+- Lucide Icons
+- Simple-Peer
+- Socket.IO Client
+- MediaPipe Face Mesh
 
-- **Frontend:** React 19, Vite, React Router v7, Lucide Icons, Simple-Peer, Socket.IO Client, MediaPipe Face Mesh
-- **Backend:** Node.js, Express, Sequelize ORM, PostgreSQL, Socket.IO, Groq API (AI gap analysis & recommendations), JWT Authentication
-- **Database:** PostgreSQL (with automated schema sync and curriculum seeders)
+**Backend**
+- Node.js
+- Express.js
+- Sequelize ORM
+- Socket.IO
+- Groq API
+- JWT Authentication
 
----
+**Database**
+- PostgreSQL
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- **Node.js** (v18 or higher)
-- **PostgreSQL** (v14 or higher)
 
-### Setup Steps
+Make sure the following software is installed:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/<your-username>/LearnSphere.git
-   cd LearnSphere
-   ```
+- Node.js (v18 or higher)
+- PostgreSQL (v14 or higher)
+- Git
 
-2. **Configure environment variables**
-   - Copy the example file and fill in your own values:
-     ```bash
-     cd server
-     cp .env.example .env
-     ```
-   - Edit `server/.env`:
-     ```env
-     PORT=5000
-     DB_HOST=localhost
-     DB_PORT=5432
-     DB_NAME=learnsphere
-     DB_USER=postgres
-     DB_PASSWORD=your_postgres_password
-     JWT_SECRET=your_jwt_secret
-     YOUTUBE_API_KEY=your_youtube_api_key
-     ```
+### Installation
 
-3. **Prepare the database**
-   - Ensure your local PostgreSQL service is running.
-   - Create the database:
-     ```sql
-     CREATE DATABASE learnsphere;
-     ```
+**1. Clone the repository**
 
-4. **Install dependencies, build the schema, and seed starter data**
-   - **Backend:**
-     ```bash
-     cd server
-     npm install
-     npm run sync-db   # creates all tables from the current models
-     npm run db:seed   # adds an admin user, a student user, and sample content
-     ```
-   - **Frontend:**
-     ```bash
-     cd ../client
-     npm install
-     ```
+```bash
+git clone https://github.com/<your-username>/LearnSphere.git
+cd LearnSphere
+```
 
-5. **Run the development servers**
-   - **Backend:**
-     ```bash
-     cd server
-     npm run dev
-     ```
-   - **Frontend:**
-     ```bash
-     cd client
-     npm run dev
-     ```
+**2. Set up environment variables**
 
-### Access the Application
-- **Frontend App:** [http://localhost:3000](http://localhost:3000)
-- **Backend API:** [http://localhost:5000](http://localhost:5000)
+Navigate to the server directory:
 
----
+```bash
+cd server
+cp .env.example .env
+```
 
-## 🔑 Seeding / Testing Credentials
+Open `server/.env` and configure the following variables:
 
-Once the database is synced and seeded, log in using these preset credentials:
+```env
+PORT=5000
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=learnsphere
+DB_USER=postgres
+DB_PASSWORD=your_postgres_password
+JWT_SECRET=your_jwt_secret
+YOUTUBE_API_KEY=your_youtube_api_key
+```
 
-### 🎓 Student Account
-- **Email:** `student@learnsphere.dev`
-- **Password:** `Student@123`
+Replace the placeholder values with your local configuration.
 
-### 🛠️ Administrator Account
-- **Email:** `admin@learnsphere.com`
-- **Password:** `Admin@123`
+**3. Create the database**
+
+Make sure PostgreSQL is running, then create a database named `learnsphere`:
+
+```sql
+CREATE DATABASE learnsphere;
+```
+
+**4. Install dependencies and set up the database**
+
+Install the backend dependencies:
+
+```bash
+cd server
+npm install
+```
+
+Run the following commands to create the database tables and insert the initial data:
+
+```bash
+npm run sync-db
+npm run db:seed
+```
+
+Now install the frontend dependencies:
+
+```bash
+cd ../client
+npm install
+```
+
+**5. Run the application**
+
+Open two terminal windows.
+
+In the first terminal, start the backend:
+
+```bash
+cd server
+npm run dev
+```
+
+In the second terminal, start the frontend:
+
+```bash
+cd client
+npm run dev
+```
+
+### Application URLs
+
+- **Frontend:** http://localhost:3000
+- **Backend API:** http://localhost:5000
+
+## Demo Credentials
+
+After running the database seeder, use the following credentials to access the application.
+
+**Student Account**
+
+| Field | Value |
+|---|---|
+| Email | `student@learnsphere.dev` |
+| Password | `Student@123` |
+
+**Administrator Account**
+
+| Field | Value |
+|---|---|
+| Email | `admin@learnsphere.com` |
+| Password | `Admin@123` |
+
+These accounts are provided for local development and testing.
+
+## Author
+
+Ifat Jahan Lubna  
+SPL-2, 5th Semester, Software Engineering
