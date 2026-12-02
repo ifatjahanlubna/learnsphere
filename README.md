@@ -29,7 +29,6 @@ The platform includes personalized roadmaps, topic-based video playlists, progre
 - Express.js
 - Sequelize ORM
 - Socket.IO
-- Groq API
 - JWT Authentication
 
 **Database**
